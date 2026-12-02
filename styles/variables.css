@@ -1,1 +1,21 @@
 /* В этом файле будут храниться все значения переменных в исходном состоянии, а так же их изменения в зависимости от ширины устройства */
+
+:root {
+    --main-font: 'Inter-Variable', sans-serif;
+    --accent-font: 'PressStart2P-Regular', monospace;
+    --main-font-weight: 400;
+    --card-title-weight: 785;
+    --main-font-size: 18px;
+    --bg-image-rg-c1: #d3d3d3; 
+    --bg-image-rg-c2: transparent;
+    --bg-image-lg-c1: #e7e7e7;
+    --bg-image-lg-c2: #1a1a1a;
+    --section-inline-size: clamp(375px, 260.56px + 30.52vw, 700px);
+    --section-block-size: clamp(20.4375rem, 19.7054rem + 3.6607vw, 23rem);
+    --padding-card-title: 3.1px 10px;
+    --padding-card-text: 25px;
+    --contour-color: #000;
+    --animation-fill-color: red;
+    --filter: 7px;
+    --blend: screen;
+}

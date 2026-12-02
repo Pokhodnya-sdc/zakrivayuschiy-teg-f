@@ -10,7 +10,452 @@
 
 */
 
+
 .page {
   min-inline-size: 320px;
   min-block-size: 100dvb;
+  inline-size: 100%;
+  font-weight: var(--main-font-weight);
+  background-image:
+  repeating-linear-gradient(90deg, var(--bg-image-rg-c1) 0px 2px, var(--bg-image-rg-c2) 2px 4px),
+  repeating-linear-gradient(0deg, var(--bg-image-rg-c1) 0px 2px, var(--bg-image-rg-c2) 2px 4px),
+  linear-gradient(var(--bg-image-lg-c1) 0%, var(--bg-image-lg-c1) 0.01%, var(--bg-image-lg-c2) 100%);
+  background-size: cover;
+  background-attachment: fixed;
 }
+
+.header {
+  inline-size: var(--section-inline-size);
+  block-size: var(--section-block-size);
+  margin: 100px auto 0px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+  background-color: #fff;
+  border: 2px solid #000;
+  font-family: var(--accent-font);
+}
+
+.h1-main {
+  font-size: clamp(49px, 43.37px + 1.50vw, 65px);
+}
+
+.h2-main {
+  font-size: clamp(14px, 10.83px + 0.85vw, 23px);
+}
+
+.main-content {
+  inline-size: var(--section-inline-size);
+  margin: 98px auto 0px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  font-family: var(--main-font);
+}
+
+.card {
+  position: relative;
+  background-color: #fff;
+  color: #000;
+  border: 2px solid #000;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-title {
+  padding: var(--padding-card-title);
+  font-weight: var(--card-title-weight);
+  font-size: var(--main-font-size);
+  border-bottom: 2px solid #000;
+}
+
+.card-block {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.card-image {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 1/1;
+  border-bottom: 2px solid #000;
+}
+
+.card-block::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgb(0 0 255 / 0.6), transparent 60%),
+    radial-gradient(circle at 85% 30%, rgb(255 0 0 / 0.6), transparent 60%),
+    radial-gradient(circle at 50% 110%, rgb(0 255 0 / 0.4), transparent 40%),
+    radial-gradient(circle at 0% 60%, rgb(111 78 55 / 0.6), transparent 60%),
+    radial-gradient(circle at 40% 25%, rgb(255 255 0 / 0.7), transparent 70%);
+  filter: blur(var(--filter));
+  mix-blend-mode: var(--blend);
+  pointer-events: none;
+}
+
+.card-block:has(.mandarins)::after {
+  --filter: 10px;
+  --blend: screen;
+}
+
+.card-block:has(.coffee)::after {
+  --filter: 20px;
+  --blend: overlay;
+}
+
+.card-block:has(.clink)::after {
+  --filter: 50px;
+  --blend: multiply;
+}
+
+.card-block:has(.calculator)::after {
+  --filter: 70px;
+  --blend: hard-light;
+}
+
+.card-block:has(.cat)::after {
+  --filter: 90px;
+  --blend: darken;
+}
+
+.card-block:has(.lighten)::after {
+  --filter: 100px;
+  --blend: darken;
+}
+
+.card-block:has(.girl)::after {
+  --filter: 120px;
+  --blend: difference;
+}
+
+.card-block:has(.dog)::after {
+  --filter: 150px;
+  --blend: saturation;
+}
+
+.card-lable {
+  position: absolute;
+  z-index: 3;
+  inline-size: 98px;
+  block-size: 14px;
+  text-shadow: -1px 0 #fff, 0 1px #fff, 1px 0 #fff, 0 -1px #fff;
+  opacity: 0.5;
+  top: 25px;
+  right: 25px;
+  font-family: var(--accent-font);
+  color: #000;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 100%;
+  mix-blend-mode: hard-light;
+}
+
+@supports ((text-stroke: 1px #fff) or (-webkit-text-stroke: 1px #fff)) {
+  .card-lable {
+    -webkit-text-stroke: 1px #fff;
+    text-stroke: 1px #fff;
+    text-shadow: none;
+  }
+}
+
+.card-desription {
+  padding: var(--padding-card-text);
+  font-size: var(--main-font-size);
+  font-family: var(--main-font);
+  font-weight: 400;
+  line-height: 21px;
+  letter-spacing: 0%;
+}
+
+.my-text {
+  padding: 0px 25px 25px 25px;
+  font-size: var(--main-font-size);
+}
+
+.card-button {
+  margin: 0px 25px 25px auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  inline-size: 178px;
+  block-size: 38px;
+}
+
+.card__icon-button {
+  margin-right: auto;
+  padding: 0px;
+  inline-size: 44px;
+  block-size: 38px;
+  display: flex;
+  align-items: center;
+  background-color: transparent;
+  border: 3px solid transparent;
+  transition: border 0.3s ease;
+}
+
+.card__like-button {
+  position: relative;
+  background-color: #fff;
+  inline-size: 130px;
+  block-size: 38px;
+  border: 2px solid #000;
+  font-family: var(--accent-font);
+  font-size: 14px;
+  overflow: hidden;
+  transition: transform 0.5s ease-in-out, box-shadow 0.3s ease;
+  isolation: isolate;
+  cursor: pointer;
+}
+
+.card__like-button::after {
+  content: '';
+  z-index: 1;
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background-color: #fff;
+  transition: transform 0.5s ease-in-out;
+  mix-blend-mode: difference;
+}
+
+.floppy-button {
+  position: relative;
+  margin: 50px auto 100px auto;
+  inline-size: 335px;
+  block-size: 55px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  background-color: #fff;
+  border: 2px solid #000;
+  overflow: hidden;
+  transition: transform 0.5s ease-in-out, box-shadow 0.3s ease;
+  isolation: isolate;
+  cursor: pointer;
+}
+
+.floppy-button::after {
+  content: '';
+  z-index: 1;
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background-color: #fff;
+  transition: transform 0.5s ease-in-out;
+  mix-blend-mode: difference;
+}
+
+.floppy-text {
+  color: #000;
+  font-family: var(--accent-font);
+  font-size: 14px;
+}
+
+.floppy-svg {
+  inline-size: 21px;
+  block-size: 21px;
+}
+
+.floppy-svg svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.floppy-close {
+  padding: 30px;
+  inline-size: clamp(341px, 336.77px + 1.13vw, 353px);
+  block-size: 191px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: #fff;
+  color: #000;
+  border: 2px solid #000;
+}
+
+dialog::backdrop {
+  background-color: rgb(0 0 0/0.7);
+}
+
+.floppy-close-description {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  place-items: center;
+  gap: 20px;
+}
+
+.floppy-close-svg {
+  inline-size: 80px;
+}
+
+.floppy-close-svg svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.floppy-close-txt {
+  color: #000;
+  font-family: var(--accent-font);
+  font-size: 14px;
+  text-transform: uppercase;
+  line-height: 150%;
+}
+
+.floppy-close-btn {
+  position: relative;
+  inline-size: 100%;
+  block-size: 38px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 3px solid #000;
+  background-color: #fff;
+  font-family: var(--accent-font);
+  font-size: 14px;
+  text-transform: uppercase;
+  line-height: 90%;
+  overflow: hidden;
+  transition: transform 0.5s ease-in-out, box-shadow 0.3s ease;
+  isolation: isolate;
+  cursor: pointer;
+}
+
+.floppy-close-btn::after {
+  content: '';
+  z-index: 1;
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background-color: #fff;
+  transition: transform 0.5s ease-in-out;
+  mix-blend-mode: difference;
+}
+
+@media (max-width: 400px) {
+  
+  .card-title {
+  padding: 4.1px 10px;
+}
+  
+  .floppy-button {
+  inline-size: 306px;
+  block-size: 84px;
+  display: flex;
+  flex-direction: column;
+}
+
+.floppy-svg {
+  inline-size: 28px;
+  block-size: 28px;
+}
+
+.card-desription {
+  letter-spacing: 0.05px;
+  line-height: 115.5%;
+}
+
+.card-button {
+  inline-size: 180px;
+  block-size: 38px;
+}
+
+}
+
+.card__like-button:focus,
+.floppy-button:focus,
+.floppy-close-btn:focus {
+  outline: none;
+  box-shadow: 2px 2px 0 #000;
+}
+
+.card__like-button:hover::after,
+.floppy-button:hover::after,
+.floppy-close-btn:hover::after {
+  transform: translateX(0);
+}
+
+.card__icon-button:focus {
+  outline: none;
+}
+
+.card__icon-button:focus-visible {
+  border: 3px solid #000;
+}
+
+.like-icon {
+  transform-origin: center;
+}
+
+.main-body {
+  fill: transparent;
+  transition: fill 0.3s linear;
+}
+
+.core {
+  fill: transparent;
+  transition: fill 0.3s linear 0.03s;
+}
+
+.contour {
+  fill: var(--contour-color);
+  transition: fill 0.1s linear;
+}
+
+.sparks {
+  opacity: 0;
+  fill: var(--animation-fill-color);
+}
+
+.like-icon:hover .core {
+  fill: var(--contour-color);
+  transition: fill 0.3s linear;
+}
+
+.like-icon:hover .main-body {
+  fill: var(--contour-color);
+  transition: fill 0.3s linear 0.05s;
+}
+
+.like-icon:active .core {
+  fill: var(--animation-fill-color);
+  transition: fill 0.3s linear;
+}
+
+.like-icon:active .main-body {
+  fill: var(--animation-fill-color);
+  transition: fill 0.3s linear 0.05s;
+}
+
+.like-icon.is-liked .core {
+  fill: var(--animation-fill-color);
+  transition: fill 0.3s linear;
+}
+
+.like-icon.is-liked .main-body {
+  fill: var(--animation-fill-color);
+  transition: fill 0.3s linear 0.05s;
+}
+
+.like-icon.is-liked .contour {
+  fill: var(--animation-fill-color);
+  transition: fill 0.3s linear 0.06s;
+}
+
+.like-icon.is-liked .heart {
+  animation: scale-heart 0.3s ease-in 0.1s 1;
+}
+
+.like-icon.is-liked .sparks {
+  animation: opacity-sparks 0.3s ease-in 0.3s 1;
+}
+

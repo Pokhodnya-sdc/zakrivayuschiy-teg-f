@@ -26,6 +26,16 @@ li {
   padding: 0;
 }
 
+dialog {
+  margin: auto;
+  padding: 0px;
+  overflow: hidden;
+}
+
+svg {
+  padding: 0px;
+}
+
 a {
   color: inherit;
 }
